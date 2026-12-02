@@ -12,19 +12,22 @@ a direct counterpart, with entirely human-produced content.
    It is strongly recommended that you review a proposed contribution in full
    even if you wrote all of it.
 
-3. If your code, PR description, review comments or
-   messages has been AI-generated, this must be disclosed, stating which tool
+3. We require every messages in pull requests, bug reports or issues to be human
+   authored and not LLM generated. Our experience is that inserting LLM prose in
+   a human conversation makes the review process miserable for the human reviewer.
+
+4. If your code has been AI-generated, this must be disclosed, stating which tool
    was used and for what.  Reviewing AI-produced code can require a different
    approach from human-written code.  You should have an acknowledgement
    anyway even if another *human* contributor did some of the work.
 
-4. Please be mindful that reviewer time is a scarce resource. Contributions
+5. Please be mindful that reviewer time is a scarce resource. Contributions
    (whether human- or AI-authored) should strive to conserve it.
 
-5. When you submit code, however it was written, you take responsibility for
+6. When you submit code, however it was written, you take responsibility for
    its provenance.
 
-6. The following are never acceptable as contributions: low-effort productions
+7. The following are never acceptable as contributions: low-effort productions
    of code that contributors do not understand; plagiarised works; hallucinated
    security reports; or experiments involving humans without their advance
    consent.
