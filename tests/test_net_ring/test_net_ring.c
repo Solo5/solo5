@@ -217,8 +217,10 @@ static bool handle_ip(uint8_t *buf)
     /*
      * ping(8) prepends a struct timeval to the ICMP data.
      * On 64-bit systems, struct timeval is 16 bytes (two longs).
+     * OpenBSD's ping seems to add 8 bytes of padding in addition to the
+     * struct timeval, skip that too.
      */
-    size_t timestamp_len = 16;
+    size_t timestamp_len = 16 + 8;
 
     if (icmp_len > ping_hdr + timestamp_len) {
         size_t payload_off = ping_hdr + timestamp_len;
