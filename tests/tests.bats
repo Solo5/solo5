@@ -208,6 +208,14 @@ xen_expect_abort() {
   [ "$status" -eq 0 ] && [[ "$output" == *"ABORT"* ]]
 }
 
+tap_reup() {
+  if [ "${CONFIG_HOST}" = "OpenBSD" ]; then
+    ifconfig ${NET0} up
+    ifconfig ${NET1} up
+    ifconfig ${NET2} up
+  fi
+}
+
 # ------------------------------------------------------------------------------
 # Tests start here
 # ------------------------------------------------------------------------------
@@ -618,6 +626,7 @@ xen_expect_abort() {
   skip_unless_root
 
   ( sleep 1; ${TIMEOUT} 60s ping -fq -c 100000 ${NET0_IP} ) &
+  tap_reup
   hvt_run --net:service0=${NET0} -- test_net/test_net.hvt limit
   # This test is flaky on FreeBSD and OpenBSD, because some packets are often
   # dropped, at least when running on slow VMs, so let's ignore those failures
@@ -685,6 +694,7 @@ xen_expect_abort() {
 
 @test "net_mtu hvt" {
   skip_unless_root
+  tap_reup
   hvt_run --net:service0=${NET2} -- test_net_mtu/test_net_mtu.hvt
   [[ "$output" == *"MTU is 9000"* ]]
   expect_success
@@ -706,9 +716,10 @@ xen_expect_abort() {
 
 @test "net_ring hvt" {
   skip_unless_root
-  skip_unless_host_is Linux
+  skip_unless_host_is Linux OpenBSD
 
   ( sleep 1; ${TIMEOUT} 60s ping -fq -c 10000 -p deadbeef ${NET0_IP} ) &
+  tap_reup
   hvt_run --net:service0=${NET0} -- test_net_ring/test_net_ring.hvt
   expect_success
 }
@@ -723,14 +734,15 @@ xen_expect_abort() {
 
 @test "net_ring memory hvt" {
   skip_unless_root
-  skip_if_host_is OpenBSD
   local mem=32
 
+  tap_reup
   run ${TIMEOUT} --foreground 60s "${HVT_TENDER}" --mem=${mem} \
     --net:service0=${NET2} -- test_net_mtu/test_net_mtu.hvt
   expect_success
   local with_ring=$(guest_mem_mb)
 
+  tap_reup
   run ${TIMEOUT} --foreground 60s "${HVT_TENDER}" --mem=${mem} --no-net-ring \
     --net:service0=${NET2} -- test_net_mtu/test_net_mtu.hvt
   expect_success
