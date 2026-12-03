@@ -15,6 +15,8 @@ tests/*/*.muen
 tests/*/*.xen
 tests/*/*.xl
 tests/*/manifest.c
+tests/test_net_ring/timeval
+tests/test_net_ring/timeval.h
 tenders/hvt/solo5-hvt
 tenders/hvt/solo5-hvt-debug
 tenders/spt/solo5-spt

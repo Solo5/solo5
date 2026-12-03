@@ -706,7 +706,6 @@ xen_expect_abort() {
 
 @test "net_ring hvt" {
   skip_unless_root
-  skip_unless_host_is Linux
 
   ( sleep 1; ${TIMEOUT} 60s ping -fq -c 10000 -p deadbeef ${NET0_IP} ) &
   hvt_run --net:service0=${NET0} -- test_net_ring/test_net_ring.hvt
@@ -723,7 +722,6 @@ xen_expect_abort() {
 
 @test "net_ring memory hvt" {
   skip_unless_root
-  skip_if_host_is OpenBSD
   local mem=32
 
   run ${TIMEOUT} --foreground 60s "${HVT_TENDER}" --mem=${mem} \

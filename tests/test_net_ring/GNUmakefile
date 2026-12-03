@@ -21,3 +21,17 @@ include $(TOPDIR)/Makefile.common
 test_NAME := test_net_ring
 
 include ../Makefile.tests
+
+timeval.h: timeval
+	./$< > $@
+
+timeval: timeval.c
+	$(HOSTCC) $< -o $@
+
+test_net_ring.o: timeval.h
+
+clean: clean-timeval
+
+.PHONY: clean-timeval
+clean-timeval:
+	$(RM) timeval timeval.h

@@ -33,6 +33,7 @@
 
 #include "solo5.h"
 #include "../../bindings/lib.c"
+#include "timeval.h"
 
 static void puts(const char *s)
 {
@@ -214,11 +215,7 @@ static bool handle_ip(uint8_t *buf)
     size_t ip_total = ntohs(p->ip.length);
     size_t icmp_len = ip_total - sizeof(struct ip);
     size_t ping_hdr = sizeof(struct ping);
-    /*
-     * ping(8) prepends a struct timeval to the ICMP data.
-     * On 64-bit systems, struct timeval is 16 bytes (two longs).
-     */
-    size_t timestamp_len = 16;
+    size_t timestamp_len = TIMESTAMP_LEN;
 
     if (icmp_len > ping_hdr + timestamp_len) {
         size_t payload_off = ping_hdr + timestamp_len;
