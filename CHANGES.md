@@ -1,3 +1,55 @@
+## v0.14.0 (2026-12-03)
+
+- Fix our CI about Ubuntu (@dinosaure, #712)
+- Fix when we read into a net device for the Muen backend (@ansiwen, @Kensan,
+  #710)
+- Offload support (@dinosaure, @reynir, @hannesm)
+
+  This new feature in Solo5 (available only on `hvt`) enables the management of
+  offload for network devices (checksum offload and segmentation offload). This
+  feature also increments the ABI version (from 2 to 3): this means that any
+  unikernel compiled with this version (or later) of Solo5 can only run with
+  `solo5-hvt` from the same version (or later).
+
+  This feature introduces a new option `--net-offload:<name>=options`, where
+  the name corresponds to the name of the network device and the options
+  correspond to a set (separated by commas) of options: `gro`, `csum`, `tso`
+  and `uso` (or `all` to include all of them). The `solo5-hvt` tender then
+  negotiates with the host system to determine which options are available and
+  subsequently passes this information to the unikernel via a new `offloads`
+  field (along with the `max_frame` field).
+
+  Based on this information, the unikernel can then process frames without
+  checking the checksum (`csum`) and write _"super"_ segments for TCP and/or
+  UDP (`tso` and `uso`). Based on this information, the unikernel can also
+  expect to process _"super"_ segments (`gro`).
+
+  The offload has been tested on all platforms and works on Linux, FreeBSD and
+  OpenBSD (DragonFly does not support the offload).
+
+  + #702: Introduce extra flags when we attach a TAP interface
+  + #713: Introduce the new option `--net:<name>=options`
+  + #707: Introduce a new `tap_frame.{c,h}` to introspect Ethernet frame with
+    offload options
+  + #714: Fix the name of our `tap_attach_with_flags` function
+  + #715: Reset the TAP interface and its options before to attach
+  + #716: Introduce new offload options for the guest (`offloads` and
+    `max_frame`). We also bump `HVT_ABI_VERSION` here.
+  + #717: Introduce a new `tap_offload.{c,h}` file to attach correctly a TAP
+    interface according offload options
+  + #721: Fix the message helper about `--net-offload` option
+  + #722: Fix conventional comments on header files
+  + #720: Finalize the offload support for hvt
+
+  All this work stems from #692, which initially summarised all the changes
+  required to support offload. The pull requests listed above are simply a
+  reworking and review of that initial work.
+- Fix the compilation on DragonFly (@mneumann, @dinosaure, #711)
+- Clean-up and fix our CI system (@shym, @hannesm, @dinosaure, #709)
+- Validate the type of mft entries (@hannesm, #719)
+- Fix our tests on OpenBSD (@omegametabroccolo, @dinosaure, #724)
+- Improve our AI policy (@hannesm, @dinosaure, #723)
+
 ## v0.13.1 (2026-10-27)
 
 - Tender (spt/hvt): argument after --mem is only processed once
