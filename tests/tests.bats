@@ -716,7 +716,6 @@ tap_reup() {
 
 @test "net_ring hvt" {
   skip_unless_root
-  skip_unless_host_is Linux OpenBSD
 
   ( sleep 1; ${TIMEOUT} 60s ping -fq -c 10000 -p deadbeef ${NET0_IP} ) &
   tap_reup
