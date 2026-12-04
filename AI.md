@@ -12,7 +12,7 @@ a direct counterpart, with entirely human-produced content.
    It is strongly recommended that you review a proposed contribution in full
    even if you wrote all of it.
 
-3. We require every messages in pull requests, bug reports or issues to be human
+3. We require every message in pull requests, bug reports or issues to be human
    authored and not LLM generated. Our experience is that inserting LLM prose in
    a human conversation makes the review process miserable for the human reviewer.
 
