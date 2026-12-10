@@ -491,8 +491,8 @@ echo "${prog_NAME}:" \
 # the plain "ld" wrapper.
 TARGET_CC_LDFLAGS=
 TARGET_LD_LDFLAGS=
-case ${CONFIG_HOST} in
-    Linux)
+case ${TARGET_CC_MACHINE} in
+    *linux*)
         # The "--build-id=none" nonsense is needed for "cc as a linker" to suppress any
         # generation of a .note.gnu.build-id, since our linker scripts don't
         # support it and Linux "cc" toolchains insist on adding it by default
@@ -506,7 +506,7 @@ case ${CONFIG_HOST} in
         TARGET_OBJCOPY="${TARGET_OBJCOPY:-objcopy}"
         TARGET_CC_LDFLAGS="-Wl,--build-id=none -no-pie"
         ;;
-    FreeBSD)
+    *freebsd*)
         TARGET_LD="${TARGET_LD:-ld.lld}"
         TARGET_OBJCOPY="${TARGET_OBJCOPY:-objcopy}"
         # FreeBSD's GNU ld is old and broken, refuse to use it.
@@ -515,7 +515,7 @@ case ${CONFIG_HOST} in
             die "Using GNU LD is not supported on FreeBSD"
         fi
         ;;
-    OpenBSD)
+    *openbsd*)
         TARGET_LD="${TARGET_LD:-ld.lld}"
         TARGET_OBJCOPY="${TARGET_OBJCOPY:-llvm-objcopy}"
         # [LLD] OpenBSD's LLD needs to be explicitly told not to produce PIE
@@ -524,7 +524,7 @@ case ${CONFIG_HOST} in
         TARGET_LD_LDFLAGS="-nopie --no-execute-only"
         TARGET_CC_CFLAGS="${TARGET_CC_CFLAGS} -fno-emulated-tls"
         ;;
-    DragonFly)
+    *dragonfly*)
         TARGET_LD="${TARGET_LD:-ld}"
         TARGET_OBJCOPY="${TARGET_OBJCOPY:-objcopy}"
         if CC="${TARGET_CC}" cc_is_gcc; then
@@ -540,7 +540,7 @@ case ${CONFIG_HOST} in
         fi
         ;;
     *)
-        die "Unsupported host system: ${CONFIG_HOST}"
+        die "Unsupported target system: ${TARGET_CC_MACHINE}"
         ;;
 esac
 # [Clang] Force Clang to use the right TARGET_LD when run as "cc as linker".
