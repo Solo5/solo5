@@ -92,9 +92,9 @@ setup() {
   esac
 
   NET0=tap100
-  NET0_IP=10.0.0.2
+  NET0_IP=192.0.2.2
   NET1=tap101
-  NET1_IP=10.1.0.2
+  NET1_IP=198.51.100.2
   NET2=tap102
 }
 

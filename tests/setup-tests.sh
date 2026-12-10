@@ -22,8 +22,9 @@
 #
 # Convention is:
 #
-# tap interface named 'tap100', host address of 10.0.0.1/24.
-# tap interface named 'tap101', host address of 10.1.0.1/24.
+# tap interface named 'tap100', host address of 192.0.2.1/24.
+# tap interface named 'tap101', host address of 198.51.100.1/24.
+# tap interface named 'tap102', host address of 203.0.113.1/24, MTU 9000.
 #
 
 if [ $(id -u) -ne 0 ]; then
@@ -35,10 +36,10 @@ case `uname -s` in
 Linux)
     set -xe
     ip tuntap add tap100 mode tap
-    ip addr add 10.0.0.1/24 dev tap100
+    ip addr add 192.0.2.1/24 dev tap100
     ip link set dev tap100 up
     ip tuntap add tap101 mode tap
-    ip addr add 10.1.0.1/24 dev tap101
+    ip addr add 198.51.100.1/24 dev tap101
     ip link set dev tap101 up
     ip tuntap add tap102 mode tap
     ip link set dev tap102 up mtu 9000
@@ -48,16 +49,16 @@ FreeBSD)
     kldload if_tap
     kldload nmdm
     sysctl -w net.link.tap.up_on_open=1
-    ifconfig tap100 create 10.0.0.1/24 link0 up
-    ifconfig tap101 create 10.1.0.1/24 link0 up
-    ifconfig tap102 create 10.2.0.1/24 link0 up mtu 9000
+    ifconfig tap100 create 192.0.2.1/24 link0 up
+    ifconfig tap101 create 198.51.100.1/24 link0 up
+    ifconfig tap102 create 203.0.113.1/24 link0 up mtu 9000
     ;;
 DragonFly)
     kldload nvmm
     sysctl -w net.link.tap.up_on_open=1
-    ifconfig tap100 create 10.0.0.1/24 link0 up
-    ifconfig tap101 create 10.1.0.1/24 link0 up
-    ifconfig tap102 create 10.2.0.1/24 link0 up mtu 9000
+    ifconfig tap100 create 192.0.2.1/24 link0 up
+    ifconfig tap101 create 198.51.100.1/24 link0 up
+    ifconfig tap102 create 203.0.113.1/24 link0 up mtu 9000
     ;;
 OpenBSD)
     (
@@ -66,9 +67,9 @@ OpenBSD)
          ./MAKEDEV tap101
          ./MAKEDEV tap102
     )
-    ifconfig tap100 inet 10.0.0.1 netmask 255.255.255.0
-    ifconfig tap101 inet 10.1.0.1 netmask 255.255.255.0
-    ifconfig tap102 inet 10.2.0.1 netmask 255.255.255.0 mtu 9000
+    ifconfig tap100 inet 192.0.2.1 netmask 255.255.255.0
+    ifconfig tap101 inet 198.51.100.1 netmask 255.255.255.0
+    ifconfig tap102 inet 203.0.113.1 netmask 255.255.255.0 mtu 9000
     ;;
 *)
     exit 1
