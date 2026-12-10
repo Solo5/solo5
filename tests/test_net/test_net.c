@@ -141,13 +141,13 @@ struct netif {
 
 struct netif ni[] = {
     {
-        .ipaddr = {0x0a, 0x00, 0x00, 0x02}, /* 10.0.0.2 */
-        .ipaddr_brdnet = {0x0a, 0x00, 0x00, 0xff} /* 10.0.0.255 */
+        .ipaddr = {0xc0, 0x00, 0x02, 0x02}, /* 192.0.2.2 */
+        .ipaddr_brdnet = {0xc0, 0x00, 0x02, 0xff} /* 192.0.2.255 */
     },
 #ifdef TWO_INTERFACES
     {
-        .ipaddr = {0x0a, 0x01, 0x00, 0x02}, /* 10.1.0.2 */
-        .ipaddr_brdnet = {0x0a, 0x01, 0x00, 0xff} /* 10.1.0.255 */
+        .ipaddr = {0xc6, 0x33, 0x64, 0x02}, /* 198.51.100.2 */
+        .ipaddr_brdnet = {0xc6, 0x33, 0x64, 0xff} /* 198.51.100.255 */
     }
 #endif
 };
@@ -341,7 +341,7 @@ static bool ping_serve(void)
 
     char macaddr_s[(HLEN_ETHER * 2) + 1];
     tohexs(macaddr_s, ni[0].info.mac_address, HLEN_ETHER);
-    xputs(0, "Serving ping on 10.0.0.2, with MAC: ");
+    xputs(0, "Serving ping on 192.0.2.2, with MAC: ");
     puts(macaddr_s);
     puts("\n");
 
@@ -349,7 +349,7 @@ static bool ping_serve(void)
 
 #ifdef TWO_INTERFACES
     tohexs(macaddr_s, ni[1].info.mac_address, HLEN_ETHER);
-    xputs(1, "Serving ping on 10.1.0.2, with MAC: ");
+    xputs(1, "Serving ping on 198.51.100.2, with MAC: ");
     puts(macaddr_s);
     puts("\n");
 

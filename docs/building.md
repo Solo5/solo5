@@ -149,7 +149,7 @@ The following examples use the standalone
 built as part of the normal Solo5 build process.
 
 `test_net` is a minimalist network test which will respond only to ARP
-and ICMP echo requests sent to the hard-coded IP address of `10.0.0.2`. It
+and ICMP echo requests sent to the hard-coded IP address of `192.0.2.2`. It
 accepts two possible command line arguments: Either `verbose` for verbose
 operation or `limit` to terminate after having sent 100,000 ICMP echo replies.
 
@@ -159,7 +159,7 @@ To set up the `tap100` interface on Linux, run (as root):
 
 ```sh
 ip tuntap add tap100 mode tap
-ip addr add 10.0.0.1/24 dev tap100
+ip addr add 192.0.2.1/24 dev tap100
 ip link set dev tap100 up
 ```
 
@@ -169,7 +169,7 @@ To set up vmm and the `tap100` interface on FreeBSD, run (as root):
 kldload vmm
 kldload if_tap
 sysctl -w net.link.tap.up_on_open=1
-ifconfig tap100 create 10.0.0.1/24 link0
+ifconfig tap100 create 192.0.2.1/24 link0
 ```
 
 To set up vmm and the `tap100` interface on OpenBSD, run (as root):
@@ -177,7 +177,7 @@ To set up vmm and the `tap100` interface on OpenBSD, run (as root):
 ```sh
 cd /dev
 ./MAKEDEV tap100
-ifconfig tap100 inet 10.0.0.1 netmask 255.255.255.0
+ifconfig tap100 inet 192.0.2.1 netmask 255.255.255.0
 ```
 
 In case your unikernel needs to access internet (which is not the case in this
