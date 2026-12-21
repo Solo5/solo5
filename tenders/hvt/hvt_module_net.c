@@ -59,6 +59,9 @@
 #elif defined(__DragonFly__)
 #include <net/if.h>
 #include "hvt_dragonfly.h"
+#elif defined(__NetBSD__)
+#include <net/if.h>
+#include "hvt_netbsd.h"
 #endif
 
 static bool module_in_use;
@@ -378,7 +381,8 @@ static void kill_net_pthread(struct hvt *hvt, int status, void *cookie)
         close(hvb->kick_net_efd);
         hvb->kick_net_efd = -1;
     }
-#elif defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__DragonFly__)
+#elif defined(__FreeBSD__) || defined(__OpenBSD__) ||                          \
+    defined(__DragonFly__) || defined(__NetBSD__)
     if (hvb->kick_net_pipe[1] != -1) {
         uint8_t byte = 1;
         (void)!write(hvb->kick_net_pipe[1], &byte, 1);
@@ -578,7 +582,8 @@ static int setup(struct hvt *hvt, struct mft *mft)
             goto skip_ring;
         }
         notify_fd = efd;
-#elif defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__DragonFly__)
+#elif defined(__FreeBSD__) || defined(__OpenBSD__) ||                          \
+    defined(__DragonFly__) || defined(__NetBSD__)
         if (pipe(hvb->kick_net_pipe) == -1) {
             warn("pipe() failed, falling back to hypercalls");
             goto skip_ring;
@@ -615,7 +620,8 @@ static int setup(struct hvt *hvt, struct mft *mft)
 #if defined(__linux__)
             close(hvb->kick_net_efd);
             hvb->kick_net_efd = -1;
-#elif defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__DragonFly__)
+#elif defined(__FreeBSD__) || defined(__OpenBSD__) ||                          \
+    defined(__DragonFly__) || defined(__NetBSD__)
             close(hvb->kick_net_pipe[0]);
             close(hvb->kick_net_pipe[1]);
             hvb->kick_net_pipe[0] = -1;

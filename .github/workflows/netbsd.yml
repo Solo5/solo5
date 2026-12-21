@@ -1,0 +1,32 @@
+name: NetBSD amd64
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+# Restrict the GITHUB_TOKEN
+permissions: {}
+
+jobs:
+  Build:
+    name: NetBSD amd64
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+      - name: NetBSD action
+        id: test
+        uses: vmactions/netbsd-vm@v1
+        with:
+          usesh: true
+          prepare: |
+            pkg_add gmake git bash sudo
+          run: |
+            git config --global --add safe.directory /home/runner/work/solo5/solo5
+            set -x
+            ./configure.sh
+            gmake
+            cd tests
+            sudo ./setup-tests.sh
+            sudo ./run-tests.sh

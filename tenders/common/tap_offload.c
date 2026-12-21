@@ -260,7 +260,25 @@ static int os_setup(struct tap *d, const char *ifname, uint32_t offloads)
     return -1;
 }
 
-#else /* !__linux__ && !__FreeBSD__ && !__OpenBSD__ && !__DragonFly__ */
+#elif defined(__NetBSD__)
+
+static int os_hdr_enabled(int fd)
+{
+    (void)fd;
+    return 0;
+}
+
+static int os_setup(struct tap *d, const char *ifname, uint32_t offloads)
+{
+    (void)d;
+    (void)ifname;
+    (void)offloads;
+    errno = ENOTSUP;
+    return -1;
+}
+
+#else /* !__linux__ && !__FreeBSD__ && !__OpenBSD__ && !__DragonFly__ &&       \
+         !__NetBSD__ */
 
 #error Unsupported target
 

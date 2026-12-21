@@ -69,18 +69,20 @@ static int tap_fd_ifname(int fd, char *name, int *flags)
 
 #include <net/if.h>
 
-#elif defined(__OpenBSD__)
+#elif defined(__OpenBSD__) || defined(__NetBSD__)
 
 #include <sys/socket.h>
 #include <net/if.h>
 
-#else /* !__linux__ && !__FreeBSD__ && !__OpenBSD__ && !__DragonFly__ */
+#else /* !__linux__ && !__FreeBSD__ && !__OpenBSD__ && !__DragonFly__ &&       \
+         !__NetBSD__ */
 
 #error Unsupported target
 
 #endif
 
-#if defined(__FreeBSD__) || defined(__DragonFly__) || defined(__OpenBSD__)
+#if defined(__FreeBSD__) || defined(__DragonFly__) || defined(__OpenBSD__) ||  \
+    defined(__NetBSD__)
 
 #include <sys/stat.h>
 
@@ -298,7 +300,7 @@ int tap_attach_with_flags(const char *ifname, int *mtu, int extra)
     if (fd == -1)
         return -1;
 
-#elif defined(__OpenBSD__)
+#elif defined(__OpenBSD__) || defined(__NetBSD__)
 
     if (!up) {
         errno = ENETDOWN;

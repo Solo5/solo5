@@ -60,6 +60,13 @@ DragonFly)
     ifconfig tap101 create 198.51.100.1/24 link0 up
     ifconfig tap102 create 203.0.113.1/24 link0 up mtu 9000
     ;;
+NetBSD)
+    modload nvmm
+    nvmmctl identify
+    ifconfig tap100 create 192.0.2.1 netmask 255.255.255.0 link0 up
+    ifconfig tap101 create 198.51.100.1 netmask 255.255.255.0 link0 up
+    ifconfig tap102 create 203.0.113.1 netmask 255.255.255.0 link0 up mtu 9000
+    ;;
 OpenBSD)
     (
          cd /dev
@@ -72,6 +79,7 @@ OpenBSD)
     ifconfig tap102 inet 203.0.113.1 netmask 255.255.255.0 mtu 9000
     ;;
 *)
+    echo "Unsupported OS"
     exit 1
     ;;
 esac
