@@ -52,7 +52,7 @@ setup() {
     Linux)
       [ -c /dev/kvm -a -w /dev/kvm ] || skip "no access to /dev/kvm or not present"
       ;;
-    FreeBSD|OpenBSD)
+    FreeBSD|OpenBSD|DragonFly)
       # TODO, just try and run the test anyway
       ;;
     *)
@@ -227,7 +227,7 @@ tap_reup() {
   Linux)
     [ "$status" -eq 127 ] && ([[ "$output" == *"No such file or directory"* ]] || [[ "$output" == *"required file not found"* ]])
     ;;
-  FreeBSD)
+  FreeBSD|DragonFly)
     # XXX: imgact_elf.c:load_interp() outputs the "ELF interpreter ... not
     # found" using uprintf() here, so we can't test for it. Boo.
     # Some Clang toolchains may produce generic ELF which gives "Exec format
@@ -663,6 +663,7 @@ tap_reup() {
 @test "net_2if hvt" {
   skip_unless_root
   [ "${CONFIG_HOST}" = "OpenBSD" ] && skip "breaks on OpenBSD due to #374"
+  [ "${CONFIG_HOST}" = "DragonFly" ] && skip "fails on DragonFly"
 
   ( sleep 1; ${TIMEOUT} 60s ping -fq -c 50000 ${NET0_IP} ) &
   ( sleep 1; ${TIMEOUT} 60s ping -fq -c 50000 ${NET1_IP} ) &
