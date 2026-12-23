@@ -52,7 +52,10 @@ setup() {
     Linux)
       [ -c /dev/kvm -a -w /dev/kvm ] || skip "no access to /dev/kvm or not present"
       ;;
-    FreeBSD|OpenBSD|DragonFly)
+    DragonFly)
+      [ -c /dev/nvmm -a -r /dev/nvmm ] || skip "no access to /dev/nvmm or not present"
+      ;;
+    FreeBSD|OpenBSD)
       # TODO, just try and run the test anyway
       ;;
     *)

@@ -54,7 +54,7 @@ FreeBSD)
     ifconfig tap102 create 203.0.113.1/24 link0 up mtu 9000
     ;;
 DragonFly)
-    kldload nvmm
+    [ -c /dev/nvmm ] || kldload nvmm
     sysctl -w net.link.tap.up_on_open=1
     ifconfig tap100 create 192.0.2.1/24 link0 up
     ifconfig tap101 create 198.51.100.1/24 link0 up
