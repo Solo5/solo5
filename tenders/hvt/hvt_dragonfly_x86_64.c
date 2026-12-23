@@ -131,6 +131,11 @@ void hvt_vcpu_init(struct hvt *hvt, hvt_gpa_t gpa_ep)
     vcpu->state->gprs[NVMM_X64_GPR_RSP] = hvt->guest_mem_size - 8;
     vcpu->state->gprs[NVMM_X64_GPR_RDI] = X86_BOOT_INFO_BASE;
 
+    // See #736.
+    // 0xFFBF is the default value for the MXCSR mask register.
+    if (vcpu->state->fpu.fx_mxcsr_mask == 0)
+        vcpu->state->fpu.fx_mxcsr_mask = 0xFFBF;
+
     set_seg(&vcpu->state->segs[NVMM_X64_SEG_CS], &hvt_x86_sreg_code);
     set_seg(&vcpu->state->segs[NVMM_X64_SEG_SS], &hvt_x86_sreg_data);
     set_seg(&vcpu->state->segs[NVMM_X64_SEG_DS], &hvt_x86_sreg_data);
