@@ -509,6 +509,26 @@ tap_reup() {
   expect_success
 }
 
+@test "fpu_pe hvt" {
+  hvt_run test_fpu_pe/test_fpu_pe.hvt
+  expect_success
+}
+
+@test "fpu_pe virtio" {
+  virtio_run test_fpu_pe/test_fpu_pe.virtio
+  virtio_expect_success
+}
+
+@test "fpu_pe spt" {
+  spt_run test_fpu_pe/test_fpu_pe.spt
+  expect_success
+}
+
+@test "fpu_pe xen" {
+  xen_run test_fpu_pe/test_fpu_pe.xen
+  expect_success
+}
+
 @test "time hvt" {
   hvt_run test_time/test_time.hvt
   # XXX:
