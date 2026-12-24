@@ -102,7 +102,7 @@ if CC=${CONFIG_TARGET_CC} cc_is_clang; then
             [ "${CONFIG_HOST}" = "FreeBSD" ] && \
                 SRCS="${SRCS} stdalign.h stdatomic.h"
             [ "${CONFIG_HOST}" = "DragonFly" ] && \
-                SRCS="${SRCS} stdalign.h"
+                SRCS="${SRCS} stdalign.h stdatomic.h"
             DEPS="$(mktemp)"
             CC=${CONFIG_TARGET_CC} cc_get_header_deps ${SRCDIR} ${SRCS} \
                 >${DEPS} || \
@@ -144,6 +144,21 @@ else
                 (cd ${SRCDIR} && cpio ${Q} -Lpdm ${DESTDIR} <${DEPS}) || \
                     die "Failure copying host headers"
                 rm ${DEPS}
+
+		# Locate stdatomic.h (required for ocaml-solo5).
+		#
+		# For the system gcc 12.5 on DragonFly, this is:
+		#
+		#     /usr/libdata/gcc120/stdatomic.h,
+		#
+		# whereas for gcc13 from ports, this is:
+		#
+		#     /usr/local/lib/gcc13/gcc/x86_64-portbld-dragonfly6.5/13.3.0/include/stdatomic.h
+		#
+		echo "#include <stdatomic.h>" > ${DEPS}.c
+		stdatomic_h=$(${CONFIG_TARGET_CC} -M ${DEPS}.c | tr '\n' ' ' | awk '{print $NF}')
+		rm ${DEPS}.c
+		[ -f "${stdatomic_h}" ] && cp "${stdatomic_h}" ${DESTDIR}
             else
                 [ -d "${SRCDIR}" ] || die "Cannot determine gcc include directory"
                 cp -R "${SRCDIR}/." ${DESTDIR} || \
