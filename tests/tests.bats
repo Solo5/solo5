@@ -52,7 +52,7 @@ setup() {
     Linux)
       [ -c /dev/kvm -a -w /dev/kvm ] || skip "no access to /dev/kvm or not present"
       ;;
-    DragonFly)
+    DragonFly|NetBSD)
       [ -c /dev/nvmm -a -r /dev/nvmm ] || skip "no access to /dev/nvmm or not present"
       ;;
     FreeBSD|OpenBSD)
@@ -237,7 +237,7 @@ tap_reup() {
     # error", so also test for that case (126) and treat it as success.
     [ "$status" -eq 134 ] || [ "$status" -eq 126 ]
     ;;
-  OpenBSD)
+  OpenBSD|NetBSD)
     # XXX: Unclear why the "Abort trap" is not showing up in the output.
     [ "$status" -eq 134 ]
     ;;

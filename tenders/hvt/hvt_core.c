@@ -42,7 +42,8 @@
 #include <sys/epoll.h>
 #include <sys/timerfd.h>
 
-#elif defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__DragonFly__)
+#elif defined(__FreeBSD__) || defined(__OpenBSD__) ||                          \
+    defined(__DragonFly__) || defined(__NetBSD__)
 
 #include <sys/types.h>
 #include <sys/event.h>

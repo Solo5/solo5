@@ -363,6 +363,10 @@ case ${HOST_CC_MACHINE} in
         CONFIG_HOST_ARCH=x86_64 CONFIG_HOST=DragonFly
         CONFIG_HVT_TENDER=1
         ;;
+    x86_64-*netbsd*)
+        CONFIG_HOST_ARCH=x86_64 CONFIG_HOST=NetBSD
+        CONFIG_HVT_TENDER=1
+        ;;
     amd64-*openbsd*)
         CONFIG_HOST_ARCH=x86_64 CONFIG_HOST=OpenBSD
         CONFIG_HVT_TENDER=1
@@ -563,6 +567,10 @@ case ${TARGET_CC_MACHINE} in
         TARGET_CC_LDFLAGS="-Wl,-nopie,--no-execute-only"
         TARGET_LD_LDFLAGS="-nopie --no-execute-only"
         TARGET_CC_CFLAGS="${TARGET_CC_CFLAGS} -fno-emulated-tls"
+        ;;
+    *netbsd*)
+        TARGET_LD="${TARGET_LD:-ld}"
+        TARGET_OBJCOPY="${TARGET_OBJCOPY:-objcopy}"
         ;;
     *dragonfly*)
         TARGET_LD="${TARGET_LD:-ld}"

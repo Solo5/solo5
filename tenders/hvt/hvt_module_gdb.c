@@ -61,6 +61,10 @@
 
 #include "hvt_gdb_openbsd_x86_64.c"
 
+#elif defined(__NetBSD__) && defined(__x86_64__)
+
+#include "hvt_gdb_netbsd_x86_64.c"
+
 #elif defined(__DragonFly__) && defined(__x86_64__)
 
 #include "hvt_gdb_dragonfly_x86_64.c"

@@ -96,7 +96,7 @@ if CC=${CONFIG_TARGET_CC} cc_is_clang; then
     case ${CONFIG_HOST} in
         # The BSDs don't ship some standard headers that we need in Clang's
         # resource directory. Appropriate these from the host system.
-        FreeBSD|OpenBSD|DragonFly)
+        FreeBSD|OpenBSD|DragonFly|NetBSD)
             SRCDIR=/usr/include
             SRCS="float.h stddef.h stdint.h stdbool.h stdarg.h"
             [ "${CONFIG_HOST}" = "FreeBSD" ] && \
@@ -124,8 +124,8 @@ if CC=${CONFIG_TARGET_CC} cc_is_clang; then
     esac
 else
     case ${CONFIG_HOST} in
-        DragonFly)
-            # DragonFly's system gcc compiler returns "include" when
+        DragonFly|NetBSD)
+            # DragonFly's/NetBSD's system gcc compiler returns "include" when
             # called with "-print-file-name=include". The gcc's from
             # the ports collection instead properly return an
             # absolute path.
@@ -143,7 +143,13 @@ else
                 Q="--quiet"
                 (cd ${SRCDIR} && cpio ${Q} -Lpdm ${DESTDIR} <${DEPS}) || \
                     die "Failure copying host headers"
+		# NetBSD's stddef.h references sys/cdefs.h, which references
+		# machine/cdefs.h. But machine is a symlink to amd64 (on x86_64).
+		# Create the symlink in DESTDIR manually.
+		[ "${CONFIG_HOST}" = "NetBSD" ] && [ "${CONFIG_HOST_ARCH}" = "x86_64" ] && \
+			(cd ${DESTDIR} && ln -s amd64 machine)
                 rm ${DEPS}
+		ls -la ${DESTDIR}
             else
                 [ -d "${SRCDIR}" ] || die "Cannot determine gcc include directory"
                 cp -R "${SRCDIR}/." ${DESTDIR} || \
